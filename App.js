@@ -1,82 +1,104 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useState } from 'react';
-import { TextInput, Button } from 'react-native';
+import { StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { useState } from "react";
+import { TextInput, Button } from "react-native";
+import TodoItem from "./components/TodoItem"; 
+import { FlatList } from "react-native";
+
 
 export default function App() {
-  const [enteredTaskText, setEnteredTaskText] = useState('');
+  const [enteredTaskText, setEnteredTaskText] = useState("");
   const [tasks, setTasks] = useState([]);
-  
-function taskInputHandler(enteredText) {
-setEnteredTaskText(enteredText);
-}
-function addTaskHandler() {
-// Basic validation
-if (enteredTaskText.trim().length === 0) {
-return;
-}
-// Add new task to the tasks array
-setTasks((currentTasks) => [
-...currentTasks,
-{ id: Math.random().toString(), text: enteredTaskText },
-]);
-// Clear the input field
-setEnteredTaskText('');
-}
-return (
-<SafeAreaView style={styles.appContainer}>
-<View style={styles.contentContainer}>
-<Text style={styles.title}>My Todo List</Text>
 
-<View style={styles.inputContainer}>
-<TextInput
-style={styles.textInput}
-placeholder="Add a new task..."
-onChangeText={taskInputHandler} // Connect to state handler
-value={enteredTaskText} // Connect value to state
-/>
-<Button title="Add" onPress={addTaskHandler} />
-</View>
+  function taskInputHandler(enteredText) {
+    setEnteredTaskText(enteredText);
+  }
+  function addTaskHandler() {
+    // Basic validation
+    if (enteredTaskText.trim().length === 0) {
+      return;
+    }
+    // Add new task to the tasks array
+    setTasks((currentTasks) => [
+      ...currentTasks,
+      { id: Math.random().toString(), text: enteredTaskText },
+    ]);
+    // Clear the input field
+    setEnteredTaskText("");
+  }
+  return (
+    <SafeAreaView style={styles.appContainer}>
+      <View style={styles.contentContainer}>
+        <Text style={styles.title}>My Todo List</Text>
 
-{/* List area will go here */ }
-</View>
-</SafeAreaView>
-);
+        <View style={styles.inputContainer}>
+          <TextInput
+            style={styles.textInput}
+            placeholder="Add a new task..."
+            onChangeText={taskInputHandler} // Connect to state handler
+            value={enteredTaskText} // Connect value to state
+          />
+          <Button title="Add" onPress={addTaskHandler} />
+        </View>
+
+        <View style={styles.listContainer}>
+          <FlatList
+          data={tasks}
+          renderItem={({ item }) => <TodoItem text={item.text} />}
+          keyExtractor={(item) => item.id}
+          ListEmptyComponent={<Text style={styles.emptyText}>No tasks yet.
+          ,→ Add one!</Text>}
+          />
+          </View>
+
+        {/* List area will go here */}
+      </View>
+    </SafeAreaView>
+  );
 }
-
 
 const styles = StyleSheet.create({
-appContainer: {
-flex: 1,
-backgroundColor: '#f0f2f5', // Light gray background
-},
-contentContainer: {
-flex: 1,
-padding: 20,
-paddingTop: 40,
-},
-title: {
-fontSize: 24,
-fontWeight: 'bold',
-marginBottom: 20,
-textAlign: 'center',
-},
-inputContainer: {
-flexDirection: 'row',
-justifyContent: 'space-between',
-alignItems: 'center',
-marginBottom: 20,
-borderBottomWidth: 1,
-borderColor: '#ccc',
-paddingBottom: 10,
-},
-textInput: {
-flex: 1, // Take up as much space as possible
-borderWidth: 1,
-borderColor: '#ccc',
-padding: 10,
-borderRadius: 6,
-marginRight: 10,
-fontSize: 16,
-},
+  appContainer: {
+    flex: 1,
+    backgroundColor: "#f0f2f5", // Light gray background
+  },
+  contentContainer: {
+    flex: 1,
+    padding: 20,
+    paddingTop: 40,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "bold",
+    marginBottom: 20,
+    textAlign: "center",
+  },
+  inputContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 20,
+    borderBottomWidth: 1,
+    borderColor: "#ccc",
+    paddingBottom: 10,
+  },
+  textInput: {
+    flex: 1, // Take up as much space as possible
+    borderWidth: 1,
+    borderColor: "#ccc",
+    padding: 10,
+    borderRadius: 6,
+    marginRight: 10,
+    fontSize: 16,
+  },
+  listContainer: {
+  flex: 5, // Give the list more space than the input
+  },
+  emptyText: {
+  textAlign: 'center',
+  marginTop: 20,
+  fontSize: 16,
+  color: '#888',
+  },
+  
 });
