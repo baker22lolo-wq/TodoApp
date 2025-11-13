@@ -1,9 +1,15 @@
-import { StyleSheet, Text, View } from 'react-native';
-export default function TodoItem({ text }) {
+import { StyleSheet, Text, View, Pressable } from 'react-native';
+export default function TodoItem({ text, id, onDelete }) {
 return (
-<View style={styles.taskItem}>
+<Pressable
+onPress={() => onDelete(id)} // Call delete handler with the id
+style={({ pressed }) => [
+styles.taskItem,
+pressed && styles.pressedItem, // Apply pressed style
+]}
+>
 <Text style={styles.taskText}>{text}</Text>
-</View>
+</Pressable>
 );
 }
 const styles = StyleSheet.create({
@@ -20,5 +26,9 @@ shadowRadius: 2,
 },
 taskText: {
 fontSize: 16,
+},
+pressedItem: {
+opacity: 0.5, // Fade out when pressed
+backgroundColor: '#dddddd',
 },
 });
